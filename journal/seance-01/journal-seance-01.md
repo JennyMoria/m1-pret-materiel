@@ -32,9 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
-|  | 3 |  |  |  |
+| 11:22 | 1 | J'ai complété le fichier `liste.html` à partir du squelette fourni, puis j'ai ajouté trois équipements pour en avoir quatre au total | J'ai eu du mal à choisir les balises pour l'en-tête, le menu et le contenu principal. Le validateur du W3C était aussi indisponible (erreur 503) | Avec les explications de l'IA, j'ai compris le rôle des balises `header`, `nav` et `main`. |
+|  | 2 | J'ai créé `formulaire.html` avec la même structure que la page liste et ajouter les equipements dans la liste. |Je confondais `id` et `name`, car ils ont souvent le même mot.  |J'ai compris que `id` sert à la page, et que `name` sert à envoyer la donnée au serveur. |
+|  | 3 | J'ai ajouté Bootstrap 5.3.3 à mes deux pages. J'ai ensuite mis en place un menu repliable, des pastilles de couleur pour les états, des boutons « Voir », un formulaire avec les deux dates côte à côte et un pied de page. |Je n'arrivais pas à rendre le texte du pied de page plus discret ni à mettre les deux dates côte à côte. J'ai cherché dans Bootstrap, mais je n'ai pas trouvé.  | J'ai demandé à l'IA comment faire et où le trouver dans la documentation de Bootstrap  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -43,15 +43,15 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse :  meta viewport indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule. Pour thead et tbody, thead est le titre d'une column de tabelau qu'on crée et tboby sont contenue.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id sers à reconaitre une case dans la page. Name permets de savoir le nom de ce que j'ai envoyer. Php n'utilise que name car il ne voit pas les pages mais seulement ce que le serveur l'envoie.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie en dessous de 992px. C'est la classe navbar-expand-lg qui commande ce seuile car lg correspond à 992px
 
 ---
 
@@ -61,25 +61,44 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** :  partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) :  10 min. J'ai complété le squelette et ajouté les équipements, mais je n'étais pas sûre de mes balises.
+- **Prompt envoyé** :   « Voilà ce que j'ai fait après 10 min, donne-moi des phrases courtes mais avec du sens. » (avec mon code de `liste.html`)
+- **Réponse retenue** (résumé) :   utiliser `header`, `nav` et `main`, et faire pointer les liens « Voir » vers `detail.html`.
+- **Réponse rejetée ou modifiée**, avec la raison :   les phrases trop courtes, car je ne les comprenais pas. J'ai demandé plus d'explications.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  page ouverte dans le navigateur. Le validateur du W3C était indisponible (erreur 503).
+- **Apprentissage** (une phrase, avec vos mots) : les balises `header`, `nav` et `main` indiquent le rôle de chaque partie de la page.
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt** : 15 min. J'ai proposé ma propre réponse sur `id` et `name`.
+- **Prompt envoyé** : « Quelle différence entre id et name ? Laquelle servira à PHP ? »
+- **Réponse retenue** : `id` sert dans la page (par exemple avec le `label`), `name` est envoyé au serveur et c'est lui que PHP lit.
+- **Réponse rejetée ou modifiée** : la première explication était trop compliquée, j'en ai demandé une plus simple.
+- **Vérification effectuée** : j'ai vu dans mon code que le `for` du `label` a la même valeur que l'`id` du champ. 
 - **Apprentissage** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : 10 min. J'ai cherché dans la documentation, sans trouver.
+- **Prompt envoyé** : « Montre-moi le 7 (pied de page) et comment mettre les dates côte à côte. »
+- **Réponse retenue** : une `row` avec deux `col-md-6` pour les dates, et des classes pour centrer, griser et séparer le pied de page.
+- **Réponse rejetée ou modifiée** : j'ai mis les classes du pied de page sur `<p>` au lieu de `<footer>`.
+- **Vérification effectuée** : test avec F12. À 360 px, les dates sont l'une sous l'autre.
+- **Apprentissage** : `col-md-6` prend toute la largeur sur téléphone et la moitié à partir de 768 px.
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt** : 5 min. Je pensais que `container-fluid` faisait replier le menu.
+- **Prompt envoyé** : « Pour moi c'est la classe container-fluid qui permet au menu de se replier. »
+- **Réponse retenue** : c'est `navbar-expand-lg`, qui replie le menu sous 992 px.
+- **Réponse rejetée ou modifiée** : j'ai abandonné mon idée de départ, car `container-fluid` règle seulement la largeur.
+- **Vérification effectuée** : test à 991 px puis à 992 px.
+- **Apprentissage** : `lg` correspond à 992
+
 
 ---
 
